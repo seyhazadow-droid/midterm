@@ -3,13 +3,268 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PortzAkura - Premium E-Commerce Store</title>
-    <meta name="description" content="Discover premium products at PortzAkura - Your destination for quality electronics, fashion, and lifestyle items.">
+    <title>Seyha — Software Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --cv-bg: rgba(255,255,255,.02);
+            --cv-border: rgba(255,255,255,.08);
+            --cv-soft: rgba(107, 248, 255, .06);
+            --cv-strong: #6bfff0;
+            --cv-gold: #ffd166;
+        }
+
+        .cv-page {
+            min-height: 100vh;
+            padding: 120px 5% 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cv-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--cv-bg);
+            border: 1px solid var(--cv-border);
+            border-radius: 18px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .cv-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 34px 34px 22px;
+            border-bottom: 1px solid var(--cv-border);
+            background: linear-gradient(135deg, rgba(107, 248, 255, 0.04), rgba(255,107,157,0.02));
+        }
+
+        .cv-name-block h1 {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            line-height: 1.1;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .cv-role {
+            font-family: var(--mono);
+            color: var(--sakura);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: .7rem;
+        }
+
+        .cv-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            justify-content: flex-end;
+            color: var(--muted);
+            font-family: var(--head);
+            font-size: .84rem;
+        }
+
+        .cv-contact span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--cv-border);
+            padding: 8px 12px;
+            border-radius: 999px;
+        }
+
+        .cv-contact i {
+            color: var(--sakura);
+        }
+
+        .cv-body {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 0;
+        }
+
+        .cv-aside,
+        .cv-main {
+            padding: 28px 24px 20px;
+        }
+
+        .cv-aside {
+            background: rgba(255,255,255,.015);
+            border-right: 1px solid var(--cv-border);
+        }
+
+        .cv-main {
+            background: rgba(255,255,255,.008);
+        }
+
+        .cv-section {
+            margin-bottom: 28px;
+        }
+
+        .cv-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .cv-section-title {
+            font-family: var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: .72rem;
+            color: var(--sakura);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cv-section-title::before {
+            content: "";
+            width: 18px;
+            height: 1px;
+            background: var(--sakura);
+            display: inline-block;
+        }
+
+        .cv-card {
+            background: rgba(255,255,255,.02);
+            border: 1px solid var(--cv-border);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+
+        .cv-card p,
+        .cv-card li,
+        .cv-item p,
+        .cv-item li {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: .9rem;
+        }
+
+        .cv-card ul,
+        .cv-item ul {
+            list-style: disc;
+            padding-left: 18px;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: rgba(107, 248, 255, 0.06);
+            border: 1px solid rgba(107, 248, 255, 0.18);
+            color: var(--text);
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-family: var(--head);
+            font-size: .8rem;
+            letter-spacing: .5px;
+        }
+
+        .cv-item {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--cv-border);
+        }
+
+        .cv-item:last-child {
+            border-bottom: none;
+        }
+
+        .cv-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .cv-item-header h3 {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .cv-item-header span {
+            font-family: var(--mono);
+            color: var(--muted);
+            font-size: .7rem;
+            letter-spacing: 1px;
+        }
+
+        .cv-item p {
+            margin-bottom: 10px;
+        }
+
+        .cv-item ul {
+            margin-top: 6px;
+        }
+
+        .cv-item li {
+            margin-bottom: 5px;
+        }
+
+        .cv-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cv-btns .btn-primary,
+        .cv-btns .btn-outline {
+            font-size: .76rem;
+            padding: 10px 18px;
+        }
+
+        @media (max-width: 900px) {
+            .cv-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cv-contact {
+                justify-content: flex-start;
+            }
+
+            .cv-body {
+                grid-template-columns: 1fr;
+            }
+
+            .cv-aside {
+                border-right: none;
+                border-bottom: 1px solid var(--cv-border);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .cv-page {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+
+            .cv-header,
+            .cv-aside,
+            .cv-main {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .cv-item-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -20,43 +275,18 @@
 <div class="cursor-dot"></div>
 <div class="cursor-ring"></div>
 
-<!-- Shopping Cart Sidebar -->
-<div class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-        <h3>Shopping Cart</h3>
-        <button class="close-cart" id="closeCart" title="Close cart" aria-label="Close cart"><i class="bi bi-x"></i></button>
-    </div>
-    <div class="cart-items" id="cartItems">
-        <div class="empty-cart">
-            <i class="bi bi-bag"></i>
-            <p>Your cart is empty</p>
-        </div>
-    </div>
-    <div class="cart-footer">
-        <div class="cart-total">
-            <span>Total: $<span id="cartTotal">0.00</span></span>
-        </div>
-        <button class="btn-primary checkout-btn" id="checkoutBtn">Checkout</button>
-    </div>
-</div>
-
 <!-- ══ NAV ══ -->
 <nav id="navbar">
     <div class="nav-inner">
-        <a href="#home" class="logo"><span>P</span>ortzAkura</a>
+        <a href="#home" class="logo"><span>S</span>eyha</a>
         <div class="nav-links">
             <a href="#home" class="nav-link active">Home</a>
-            <a href="Category.html" class="nav-link">Categories</a>
-            <a href="About.html" class="nav-link">About</a>
-            <a href="Contact.html" class="nav-link">Contact</a>
-            <a href="login.html" class="nav-link nav-cta">Login</a>
-        </div>
-        <div class="nav-actions">
-            <button class="search-btn" id="searchBtn"><i class="bi bi-search"></i></button>
-            <button class="cart-btn" id="cartBtn">
-                <i class="bi bi-bag"></i>
-                <span class="cart-count" id="cartCount">0</span>
-            </button>
+            <a href="#about" class="nav-link">About</a>
+            
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#portfolio" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link nav-cta">Contact</a>
         </div>
         <button class="menu-btn" id="menuBtn" aria-label="Menu">
             <span></span><span></span><span></span>
@@ -66,360 +296,551 @@
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-    <button class="close-btn" id="closeBtn">&#10005;</button>
+    <button class="close-btn" id="closeBtn" aria-label="Close menu">&#10005;</button>
     <nav class="mobile-nav">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="Category.html" class="nav-link">Categories</a>
-        <a href="About.html" class="nav-link">About</a>
-        <a href="Contact.html" class="nav-link">Contact</a>
-        <a href="login.html" class="nav-link nav-cta">Login</a>
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#portfolio" class="mobile-link">Projects</a>
+        <a href="#contact" class="mobile-link">Contact</a>
     </nav>
 </div>
-
 <!-- ══ HERO ══ -->
 <section id="home" class="hero">
-    <div class="hero-kanji">Shop</div>
+
+    <div class="hero-kanji">DEV</div>
+
     <div class="hero-inner">
+
+        <!-- LEFT -->
         <div class="hero-left">
-            <p class="hero-eyebrow reveal"><span class="dot-pulse"></span> New Arrivals Daily</p>
-            <h1 class="hero-title reveal">
-                Premium Quality<br>
-                <span class="name-highlight">E-Commerce</span>
-            </h1>
-            <div class="typewriter-wrap reveal">
-                <span>Discover&nbsp;</span><span id="typewriter"></span><span class="tw-cursor">|</span>
-            </div>
-            <p class="hero-desc reveal">
-                Welcome to PortzAkura, your destination for premium electronics, fashion, and lifestyle products. Experience quality shopping with fast delivery and exceptional customer service.
+
+            <p class="hero-eyebrow reveal">
+                <span class="dot-pulse"></span>
+                Open to opportunities
             </p>
+
+            <h1 class="hero-title reveal">
+                Hey, I'm<br>
+                <span class="name-highlight">Seyha</span>
+            </h1>
+
+            <div class="typewriter-wrap reveal">
+                <span>I am a&nbsp;</span>
+                <span id="typewriter"></span>
+                <span class="tw-cursor">|</span>
+            </div>
+
+            <p class="hero-desc reveal">
+                Information Technology &amp; Science student passionate about
+                software development, web technologies, databases, and computer
+                systems. Building practical solutions, solving technical
+                problems, and continuously learning new technologies.
+            </p>
+
             <div class="hero-actions reveal">
-                <a href="#featured" class="btn-primary">Shop Now <i class="bi bi-arrow-right"></i></a>
-                <a href="#categories" class="btn-outline"><i class="bi bi-grid"></i> Browse Categories</a>
+
+                <a href="#contact" class="btn-primary">
+                    Hire Me
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+                <a href="CV.html" class="btn-outline">
+                    <i class="bi bi-file-earmark-person"></i>
+                    View / Download CV
+                </a>
+
             </div>
-            <div class="stats-row reveal">
-                <div class="stat-item">
-                    <span class="stat-number">10K+</span>
-                    <span class="stat-label">Products</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">50K+</span>
-                    <span class="stat-label">Customers</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">99%</span>
-                    <span class="stat-label">Satisfaction</span>
-                </div>
+
+            <div class="social-row reveal">
+
+                <a href="https://www.linkedin.com/in/seyha-nouch-437608418/"
+                   class="soc-icon"
+                   aria-label="LinkedIn"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="bi bi-linkedin"></i>
+                </a>
+
+                <a href="https://web.facebook.com/zieh.ha.2025"
+                   class="soc-icon"
+                   aria-label="Facebook"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="bi bi-facebook"></i>
+                </a>
+
+                <a href="https://github.com/nouchseyha"
+                   class="soc-icon"
+                   aria-label="GitHub"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="bi bi-github"></i>
+                </a>
+
             </div>
+
         </div>
+
+
+        <!-- RIGHT -->
         <div class="hero-right reveal">
-            <div class="hero-product-showcase">
-                <div class="product-ring ring-1"></div>
-                <div class="product-ring ring-2"></div>
-                <canvas class="ring-dots" id="ringCanvas" width="360" height="360"></canvas>
-                <div class="featured-product">
-                    <img src="https://scontent.fpnh10-1.fna.fbcdn.net/v/t39.30808-6/689636426_1000956112375699_1492207934036265854_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s206x206&_nc_cat=111&ccb=1-7&_nc_sid=fe5ecc&_nc_eui2=AeHCxhgneJbBb0GhRbc6AHQ888bNF4EfaF7zxs0XgR9oXiI-ps3NCup-jNbzOyAs3MJEpZYws5baW0tmUKKmn2gX&_nc_ohc=Qn9acSqX7K4Q7kNvwEP6FSf&_nc_oc=AdqXLjO8PJpPqNyTqepyrrWDrDbw4Q8GtrUd0jt1xLSvkTJZV7KezEQM_OOkwQzUJSw&_nc_zt=23&_nc_ht=scontent.fpnh10-1.fna&_nc_gid=P-n8r7P2kInDjTlylW6fDA&_nc_ss=7b2a8&oh=00_AQA2eszTix5_w1e5IfliF7BSp_7bC4QpCT9odXx9_emOsw&oe=6A5A89F8" alt="Featured product">
-                    <div class="product-badge">Featured</div>
-                    <div class="product-price">$299</div>
+
+            <div class="hero-img-wrap">
+
+                <div class="img-ring ring-1"></div>
+                <div class="img-ring ring-2"></div>
+
+                <canvas
+                    class="ring-dots"
+                    id="ringCanvas"
+                    width="360"
+                    height="360">
+                </canvas>
+
+                <img
+                    src="https://scontent.fpnh10-1.fna.fbcdn.net/v/t39.30808-6/660505172_968063098998334_3043793418742429221_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGo-2lgVk9DFBba_dp30lSQEEPswtOcPAkQQ-zC05w8CeGIJdVL128QCpIRXCznd8WkjlhZOYSrONfV9kZpp6U9&_nc_ohc=b6WQOVy71vUQ7kNvwF_2oYl&_nc_oc=AdqcUqsocEAKYly7lyaePjQS2dAMyRmqBYpQ0JtkyMWxAj_YfPTzYuw_qW3a1M2npzQ&_nc_zt=23&_nc_ht=scontent.fpnh10-1.fna&_nc_gid=hw3ZX1C_7R7DKJRM6VJE1g&_nc_ss=7b2a8&oh=00_AQPH1P03m-ZgsmmcTkd746azho3XSJWimXEOdXNfsAp5Rg&oe=6AC94564"
+                    alt="Nouch Seyha"
+                    class="hero-img"
+                >
+
+                <!-- Floating badges -->
+                <div class="float-badge badge-1">
+                    <i class="bi bi-code-slash"></i>
+                    Web Dev
                 </div>
+
+                <div class="float-badge badge-2">
+                    <i class="bi bi-database"></i>
+                    Database
+                </div>
+
+                 <!-- <div class="float-badge badge-3">
+                    <i class="bi bi-database"></i>
+                    API
+                </div> -->
+
+              
             </div>
+
         </div>
+
     </div>
+
+
+    <!-- Scroll -->
     <div class="scroll-hint">
+
         <span>Scroll</span>
-        <div class="scroll-bar"><div class="scroll-progress"></div></div>
-    </div>
-</section>
 
-<!-- ══ CATEGORIES ══ -->
-<section id="categories" class="categories">
-    <div class="kanji-bg" style="font-size:280px;bottom:-60px;right:-20px;opacity:.025;">類</div>
-    <div class="section-inner col">
-        <div class="section-head reveal">
-            <p class="section-tag">Categories</p>
-            <h2 class="section-title">Shop by <span>Category</span></h2>
+        <div class="scroll-bar">
+            <div class="scroll-progress"></div>
         </div>
-        <div class="categories-grid">
-            <div class="category-card reveal" style="--d:.05s">
-                <div class="category-img">
-                    <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=400&h=300&fit=crop" alt="Electronics">
-                    <div class="category-overlay">
-                        <i class="bi bi-lightning-charge"></i>
-                    </div>
+
+    </div>
+
+</section>
+<!-- ══ ABOUT ══ -->
+<section id="about" class="about">
+    <div class="kanji-bg" style="font-size:280px;bottom:-60px;right:-20px;opacity:.025;"></div>
+    <div class="section-inner about-inner">
+        <div class="about-img-col reveal">
+            <div class="about-img-frame">
+                <div class="kanji-stamp"></div>
+                <img src="https://scontent.fpnh10-1.fna.fbcdn.net/v/t39.30808-6/657790523_968057298998914_3452512840692431134_n.jpg?stp=dst-jpg_tt6&cstp=mx1242x1656&ctp=s1242x1656&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGik8U54FxoyeYpj8kRkGUmyqmF51jS5STKqYXnWNLlJBjrcdFkXmEm8a4NBkbR7BRbALN47I92Mai_NuaIJx-2&_nc_ohc=_HdNYdhElfoQ7kNvwF0Iurm&_nc_oc=AdrNQX0MBfUp6rjKieRLmFRQ-qm2DL5r5854ceMVRDMgf3GMiyJKCqTnKB1-3Apd11A&_nc_zt=23&_nc_ht=scontent.fpnh10-1.fna&_nc_gid=C3dsH50gMGry42Zij-sioQ&_nc_ss=7b2a8&oh=00_AQNW6xacaWSu3-nvqorD2uGgLXlyjB6lxz5NIK6LYxEKEw&oe=6AC979DA" alt="Seyha">
+                <div class="frame-accent"></div>
+            </div>
+            <div class="mini-stats">
+                <div class="mini-stat">
+                    <span class="stat-n">1+</span>
+                    <span class="stat-l">Years Exp.</span>
                 </div>
-                <div class="category-info">
-                    <h3>Electronics</h3>
-                    <p>Latest gadgets and tech essentials</p>
-                    <span class="product-count">2,500+ items</span>
+                <div class="mini-stat">
+                    <span class="stat-n">5+</span>
+                    <span class="stat-l">Projects</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="stat-n">5</span>
+                    <span class="stat-l">Tech Skills</span>
                 </div>
             </div>
-            <div class="category-card reveal" style="--d:.1s">
-                <div class="category-img">
-                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop" alt="Fashion">
-                    <div class="category-overlay">
-                        <i class="bi bi-bag-heart"></i>
-                    </div>
+        </div>
+        <div class="about-content reveal" style="--d:.1s">
+            <p class="section-tag">About Me</p>
+            <h2 class="section-title">Professional <span>Web Developer</span><br>& ML Student</h2>
+            <p class="about-desc" style="margin-top:20px;">I specialize in building high-performance web applications using modern technologies. Currently deep-diving into Machine Learning to create smarter, data-driven experiences.</p>
+            <p class="about-desc">I believe in writing clean, purposeful code that solves real-world problems — always looking for the next challenge to take on.</p>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <span class="detail-key">Name</span>
+                    <span class="detail-val">Seyha</span>
                 </div>
-                <div class="category-info">
-                    <h3>Fashion</h3>
-                    <p>Trendy clothing and accessories</p>
-                    <span class="product-count">5,000+ items</span>
+                <div class="detail-item">
+                    <span class="detail-key">Location</span>
+                    <span class="detail-val">Phnom Penh, Cambodia</span>
                 </div>
-            </div>
-            <div class="category-card reveal" style="--d:.15s">
-                <div class="category-img">
-                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop" alt="Home & Living">
-                    <div class="category-overlay">
-                        <i class="bi bi-house"></i>
-                    </div>
+                <div class="detail-item">
+                    <span class="detail-key">Email</span>
+                    <span class="detail-val">seyhazadow@gmail.com</span>
                 </div>
-                <div class="category-info">
-                    <h3>Home & Living</h3>
-                    <p>Beautiful home decoration items</p>
-                    <span class="product-count">1,800+ items</span>
-                </div>
-            </div>
-            <div class="category-card reveal" style="--d:.2s">
-                <div class="category-img">
-                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop" alt="Sports">
-                    <div class="category-overlay">
-                        <i class="bi bi-trophy"></i>
-                    </div>
-                </div>
-                <div class="category-info">
-                    <h3>Sports & Fitness</h3>
-                    <p>Equipment for active lifestyle</p>
-                    <span class="product-count">900+ items</span>
-                </div>
-            </div>
-            <div class="category-card reveal" style="--d:.25s">
-                <div class="category-img">
-                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=300&fit=crop" alt="Books">
-                    <div class="category-overlay">
-                        <i class="bi bi-book"></i>
-                    </div>
-                </div>
-                <div class="category-info">
-                    <h3>Books & Education</h3>
-                    <p>Knowledge and learning resources</p>
-                    <span class="product-count">1,200+ items</span>
-                </div>
-            </div>
-            <div class="category-card reveal" style="--d:.3s">
-                <div class="category-img">
-                    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=300&fit=crop" alt="Beauty">
-                    <div class="category-overlay">
-                        <i class="bi bi-brush"></i>
-                    </div>
-                </div>
-                <div class="category-info">
-                    <h3>Beauty & Personal Care</h3>
-                    <p>Skincare and beauty essentials</p>
-                    <span class="product-count">800+ items</span>
+                <div class="detail-item">
+                    <span class="detail-key">Status</span>
+                    <span class="detail-val available">● Available</span>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ══ FEATURED PRODUCTS ══ -->
-<section id="featured" class="featured">
-    <!-- <div class="kanji-bg" style="font-size:260px;top:-40px;left:-30px;">品</div> -->
-    <div class="section-inner col">
-        <div class="section-head reveal">
-            <p class="section-tag">Featured</p>
-            <h2 class="section-title">Popular <span>Products</span></h2>
-        </div>
-        <div class="products-grid">
-            <div class="product-card reveal" style="--d:.05s" data-product-id="1">
-                <div class="product-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop" alt="Premium Headphones">
-                    <div class="product-actions">
-                        <button class="quick-view" data-product-id="1"><i class="bi bi-eye"></i></button>
-                        <button class="add-to-cart" data-product-id="1" data-name="Premium Headphones" data-price="299" data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop">
-                            <i class="bi bi-cart-plus"></i>
-                        </button>
+            <!-- ══ SKILLS ══ -->
+            <section id="skills" class="skills">
+                <div class="kanji-bg" style="font-size:260px;top:-40px;left:-30px;"></div>
+                <div class="section-inner col">
+                    <div class="section-head reveal">
+                        <p class="section-tag">Skills</p>
+                        <h2 class="section-title">My <span>Tech Stack</span></h2>
                     </div>
-                    <span class="product-badge sale">Sale</span>
-                </div>
-                <div class="product-info">
-                    <h3>Premium Headphones</h3>
-                    <p class="product-desc">High-quality wireless headphones with noise cancellation</p>
-                    <div class="product-price">
-                        <span class="current-price">$299</span>
-                        <span class="old-price">$399</span>
-                    </div>
-                    <div class="product-rating">
-                        <div class="stars">
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                        </div>
-                        <span class="rating-text">(4.9)</span>
-                    </div>
+                    <div class="skills-layout">
+                        <div class="skills-grid">
+                            <!-- HTML -->
+            <div class="skill-card reveal" style="--d:.10s">
+                <div class="sk-icon"><i class="bi bi-filetype-html"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>HTML</span><span class="sk-pct">85%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:85%"></div></div>
                 </div>
             </div>
-            <div class="product-card reveal" style="--d:.1s" data-product-id="2">
-                <div class="product-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop" alt="Smart Watch">
-                    <div class="product-actions">
-                        <button class="quick-view" data-product-id="2"><i class="bi bi-eye"></i></button>
-                        <button class="add-to-cart" data-product-id="2" data-name="Smart Watch Pro" data-price="199" data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop">
-                            <i class="bi bi-cart-plus"></i>
-                        </button>
-                    </div>
-                    <span class="product-badge new">New</span>
-                </div>
-                <div class="product-info">
-                    <h3>Smart Watch Pro</h3>
-                    <p class="product-desc">Advanced fitness tracking and health monitoring</p>
-                    <div class="product-price">
-                        <span class="current-price">$199</span>
-                    </div>
-                    <div class="product-rating">
-                        <div class="stars">
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star"></i>
-                        </div>
-                        <span class="rating-text">(4.7)</span>
-                    </div>
-                </div>
-            </div>
-            <div class="product-card reveal" style="--d:.15s" data-product-id="3">
-                <div class="product-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=300&fit=crop" alt="Wireless Speaker">
-                    <div class="product-actions">
-                        <button class="quick-view" data-product-id="3"><i class="bi bi-eye"></i></button>
-                        <button class="add-to-cart" data-product-id="3" data-name="Wireless Speaker" data-price="149" data-image="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=300&fit=crop">
-                            <i class="bi bi-cart-plus"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="product-info">
-                    <h3>Wireless Speaker</h3>
-                    <p class="product-desc">Portable speaker with premium sound quality</p>
-                    <div class="product-price">
-                        <span class="current-price">$149</span>
-                    </div>
-                    <div class="product-rating">
-                        <div class="stars">
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                        </div>
-                        <span class="rating-text">(4.8)</span>
-                    </div>
-                </div>
-            </div>
-            <div class="product-card reveal" style="--d:.2s" data-product-id="4">
-                <div class="product-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop" alt="Running Shoes">
-                    <div class="product-actions">
-                        <button class="quick-view" data-product-id="4"><i class="bi bi-eye"></i></button>
-                        <button class="add-to-cart" data-product-id="4" data-name="Premium Running Shoes" data-price="129" data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop">
-                            <i class="bi bi-cart-plus"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="product-info">
-                    <h3>Premium Running Shoes</h3>
-                    <p class="product-desc">Comfortable athletic shoes for daily training</p>
-                    <div class="product-price">
-                        <span class="current-price">$129</span>
-                    </div>
-                    <div class="product-rating">
-                        <div class="stars">
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star"></i>
-                        </div>
-                        <span class="rating-text">(4.6)</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="section-cta reveal" style="--d:.25s">
-            <a href="Category.html" class="btn-primary">View All Products <i class="bi bi-arrow-right"></i></a>
-        </div>
-    </div>
-</section>
 
-<!-- ══ SERVICES ══ -->
-<section id="services" class="services">
-    <!-- <div class="kanji-bg" style="font-size:250px;bottom:-40px;right:-20px;">仕</div> -->
-    <div class="section-inner col">
-        <div class="section-head reveal">
-            <p class="section-tag">Services</p>
-            <h2 class="section-title">Why Choose <span>PortzAkura</span></h2>
-        </div>
-        <div class="svc-grid">
-            <div class="svc-card reveal" style="--d:.05s">
-                <span class="svc-num">01</span>
-                <div class="svc-icon-wrap"><i class="bi bi-truck svc-icon"></i></div>
-                <h3>Fast Shipping</h3>
-                <p>Free shipping on orders over $50. Express delivery available nationwide with tracking for all orders.</p>
-                <div class="svc-arrow"><i class="bi bi-arrow-up-right"></i></div>
-            </div>
-            <div class="svc-card reveal" style="--d:.15s">
-                <span class="svc-num">02</span>
-                <div class="svc-icon-wrap"><i class="bi bi-shield-check svc-icon"></i></div>
-                <h3>Secure Payment</h3>
-                <p>Your transactions are protected with bank-level security and encryption. Multiple payment options available.</p>
-                <div class="svc-arrow"><i class="bi bi-arrow-up-right"></i></div>
-            </div>
-            <div class="svc-card reveal" style="--d:.25s">
-                <span class="svc-num">03</span>
-                <div class="svc-icon-wrap"><i class="bi bi-headset svc-icon"></i></div>
-                <h3>24/7 Support</h3>
-                <p>Our dedicated customer service team is available round the clock to help you with any questions or issues.</p>
-                <div class="svc-arrow"><i class="bi bi-arrow-up-right"></i></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ══ NEWSLETTER ══ -->
-<section id="newsletter" class="newsletter">
-    <!-- <div class="kanji-bg" style="font-size:240px;top:-30px;left:-20px;">信</div> -->
-    <div class="section-inner col" style="align-items:center;">
-        <div class="newsletter-content reveal">
-            <div class="section-head" style="text-align:center;margin-bottom:40px;">
-                <p class="section-tag">Newsletter</p>
-                <h2 class="section-title">Stay Updated with<br><span>Latest Deals</span></h2>
-                <p class="newsletter-desc">Subscribe to our newsletter and be the first to know about exclusive offers, new arrivals, and special promotions.</p>
-            </div>
-            <form class="newsletter-form" id="newsletterForm">
-                <div class="form-group">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit" class="btn-primary">Subscribe <i class="bi bi-arrow-right"></i></button>
+            <!-- CSS -->
+            <div class="skill-card reveal" style="--d:.15s">
+                <div class="sk-icon"><i class="bi bi-filetype-css"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>CSS</span><span class="sk-pct">80%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:80%"></div></div>
                 </div>
-                <p class="form-note">We respect your privacy. Unsubscribe at any time.</p>
-            </form>
-        </div>
-    </div>
-</section>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="skill-card reveal" style="--d:.20s">
+                <div class="sk-icon"><i class="bi bi-filetype-js"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>JavaScript</span><span class="sk-pct">70%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:70%"></div></div>
+                </div>
+            </div>
+
+            <!-- Bootstrap -->
+            <div class="skill-card reveal" style="--d:.25s">
+                <div class="sk-icon"><i class="bi bi-bootstrap"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>Bootstrap</span><span class="sk-pct">80%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:80%"></div></div>
+                </div>
+            </div>
+
+            <!-- C# -->
+            <div class="skill-card reveal" style="--d:.30s">
+                <div class="sk-icon"><i class="bi bi-code-slash"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>C# / OOP</span><span class="sk-pct">75%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:75%"></div></div>
+                </div>
+            </div>
+
+            <!-- PHP -->
+            <div class="skill-card reveal" style="--d:.35s">
+                <div class="sk-icon"><i class="bi bi-filetype-php"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>PHP & Laravel</span><span class="sk-pct">70%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:70%"></div></div>
+                </div>
+            </div>
+
+
+            <!-- React.js -->
+            <div class="skill-card reveal" style="--d:.35s">
+                <div class="sk-icon"><i class="bi bi-filetype-js"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>React.js</span><span class="sk-pct">50%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:50%"></div></div>
+                </div>
+            </div>
+
+            <!-- MySQL -->
+            <div class="skill-card reveal" style="--d:.45s">
+                <div class="sk-icon"><i class="bi bi-database"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>MySQL</span><span class="sk-pct">75%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:75%"></div></div>
+                </div>
+            </div>
+
+            <!-- Oracle -->
+            <div class="skill-card reveal" style="--d:.50s">
+                <div class="sk-icon"><i class="bi bi-database"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>Oracle SQL</span><span class="sk-pct">65%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:65%"></div></div>
+                </div>
+            </div>
+
+            <!-- Computer Repair -->
+            <div class="skill-card reveal" style="--d:.55s">
+                <div class="sk-icon"><i class="bi bi-pc-display"></i></div>
+                <div class="sk-info">
+                    <div class="sk-top"><span>Computer Repair & Maintenance</span><span class="sk-pct">80%</span></div>
+                    <div class="sk-track"><div class="sk-fill" style="--w:80%"></div></div>
+                </div>
+            </div>
+                        </div>
+                        <div class="skills-side reveal" style="--d:.15s">
+                            <div class="skills-orb-wrap">
+                                <div class="orb-ring"></div>
+                                <div class="orb-ring"></div>
+                                <div class="orb-core">S</div>
+                            </div>
+                            <div>
+                                <h3 style="font-family:var(--serif);font-size:1.6rem;font-weight:900;margin-bottom:10px;">Crafting with<br><span style="color:var(--sakura);">Precision</span></h3>
+                                <p style="color:var(--muted);font-size:.9rem;max-width:280px;line-height:1.8;">Every skill bar represents hours of practice, real projects, and a commitment to continuous growth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+   <!-- ══ SERVICES ══ -->
+            <section id="services" class="services">
+                <div class="kanji-bg" style="font-size:250px;bottom:-40px;right:-20px;"></div>
+
+                <div class="section-inner col">
+
+                    <div class="section-head reveal">
+                        <p class="section-tag">Services</p>
+                        <h2 class="section-title">What I <span>Offer</span></h2>
+                    </div>
+
+                    <div class="svc-grid">
+
+                        <!-- 01 -->
+                        <div class="svc-card reveal" style="--d:.05s">
+                            <span class="svc-num">01</span>
+
+                            <div class="svc-icon-wrap">
+                                <i class="bi bi-code-slash svc-icon"></i>
+                            </div>
+
+                            <h3>Web Development</h3>
+
+                            <p>
+                                Creating modern and responsive websites using HTML, CSS,
+                                JavaScript, Bootstrap, PHP, Laravel, and React.js.
+                            </p>
+
+                            <div class="svc-arrow">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </div>
+
+
+                        <!-- 02 -->
+                        <div class="svc-card reveal" style="--d:.10s">
+                            <span class="svc-num">02</span>
+
+                            <div class="svc-icon-wrap">
+                                <i class="bi bi-window-stack svc-icon"></i>
+                            </div>
+
+                            <h3>Software Development</h3>
+
+                            <p>
+                                Developing desktop and application projects using C#,
+                                Java, C++, and Object-Oriented Programming concepts.
+                            </p>
+
+                            <div class="svc-arrow">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </div>
+
+
+                        <!-- 03 -->
+                        <div class="svc-card reveal" style="--d:.15s">
+                            <span class="svc-num">03</span>
+
+                            <div class="svc-icon-wrap">
+                                <i class="bi bi-database-fill svc-icon"></i>
+                            </div>
+
+                            <h3>Database & API</h3>
+
+                            <p>
+                                Working with MySQL, SQLite, SQL Server, Oracle Database,
+                                CRUD operations, database connections, and REST APIs.
+                            </p>
+
+                            <div class="svc-arrow">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </div>
+
+
+                        <!-- 04 -->
+                        <div class="svc-card reveal" style="--d:.20s">
+                            <span class="svc-num">04</span>
+
+                            <div class="svc-icon-wrap">
+                                <i class="bi bi-pc-display svc-icon"></i>
+                            </div>
+
+                            <h3>Computer Services</h3>
+
+                            <p>
+                                Computer hardware installation, maintenance, troubleshooting,
+                                Windows installation, software installation, and system setup.
+                            </p>
+
+                            <div class="svc-arrow">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </div>
+
+
+                        <!-- 05 -->
+                        <div class="svc-card reveal" style="--d:.25s">
+                            <span class="svc-num">05</span>
+
+                            <div class="svc-icon-wrap">
+                                <i class="bi bi-phone-fill svc-icon"></i>
+                            </div>
+
+                            <h3>Responsive Design</h3>
+
+                            <p>
+                                Designing responsive interfaces that work smoothly across
+                                mobile phones, tablets, laptops, and desktop screens.
+                            </p>
+
+                            <div class="svc-arrow">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </div>
+
+
+                        <!-- 06 -->
+                        <div class="svc-card reveal" style="--d:.30s">
+                            <span class="svc-num">06</span>
+
+                            <div class="svc-icon-wrap">
+                                <i class="bi bi-tools svc-icon"></i>
+                            </div>
+
+                            <h3>Technical Support</h3>
+
+                            <p>
+                                Troubleshooting computer and software issues, configuring
+                                systems, installing applications, and helping maintain
+                                reliable technology environments.
+                            </p>
+
+                            <div class="svc-arrow">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            <!-- ══ PORTFOLIO ══ -->
+            <section id="portfolio" class="portfolio">
+                <div class="kanji-bg" style="font-size:240px;top:-30px;left:-20px;"></div>
+                <div class="section-inner col" style="align-items:center;">
+                    <div class="section-head reveal" style="align-self:flex-start;">
+                        <p class="section-tag">Portfolio</p>
+                        <h2 class="section-title">Selected <span>Projects</span></h2>
+                    </div>
+                    <div class="proj-list" style="position:relative;z-index:2;">
+                        <div class="proj-card reveal" style="--d:.05s">
+                            <span class="proj-num">01</span>
+                            <div class="proj-meta">
+                                <span class="proj-tag">Web</span>
+                                <span class="proj-year">2026</span>
+                            </div>
+                            <div class="proj-body">
+                                <h3>Personal Portfolio</h3>
+                                <p>A responsive, animated developer portfolio showcasing skills, services, and projects. Built with vanilla HTML, CSS, and JavaScript.</p>
+                                <div class="proj-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                            </div>
+                            <a href="index.html" class="proj-link" aria-label="View project"><i class="bi bi-arrow-up-right"></i></a>
+                        </div>
+                        <div class="proj-card reveal" style="--d:.15s">
+                            <span class="proj-num">02</span>
+                            <div class="proj-meta">
+                                <span class="proj-tag">Weather</span>
+                                <span class="proj-year">2025</span>
+                            </div>
+                            <div class="proj-body">
+                                <h3>Weather App</h3>
+                                <p>A responsive weather app that shows the current weather conditions in a city.</p>
+                                <div class="proj-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                            </div>
+                            <a href="https://weatherappidea.vercel.app" class="proj-link" aria-label="View project"><i class="bi bi-arrow-up-right"></i></a>
+                        </div>
+                        <div class="proj-card reveal" style="--d:.25s">
+                            <span class="proj-num">03</span>
+                            <div class="proj-meta">
+                                <span class="proj-tag">Pizza</span>
+                                <span class="proj-year">2025</span>
+                            </div>
+                            <div class="proj-body">
+                                <h3>Pizza App</h3>
+                                <p>A responsive pizza app that shows the current pizza prices and offers.</p>
+                                <div class="proj-tech"><span>HTML</span><span>CSS</span><span>C#</span><span>.NET</span></div>
+                            </div>
+                            <a href="https://pizzaapp-pizzaapp.up.railway.app" class="proj-link" aria-label="View project"><i class="bi bi-arrow-up-right"></i></a>
+                        </div>
+                        <div class="proj-card placeholder reveal" style="--d:.35s">
+                            <span class="proj-num">04</span>
+                            <div class="proj-meta">
+                                <span class="proj-tag">Coming Soon</span>
+                                <span class="proj-year">—</span>
+                            </div>
+                            <div class="proj-body">
+                                <h3>Project Placeholder</h3>
+                                <p>Space reserved for a future project. Replace this placeholder with project details, images, and links when ready.</p>
+                                <div class="proj-tech"><span>—</span></div>
+                            </div>
+                            <a href="#" class="proj-link" aria-label="View project"><i class="bi bi-arrow-up-right"></i></a>
+                        </div>
+                        <div class="proj-card placeholder reveal" style="--d:.45s">
+                            <span class="proj-num">05</span>
+                            <div class="proj-meta">
+                                <span class="proj-tag">Coming Soon</span>
+                                <span class="proj-year">—</span>
+                            </div>
+                            <div class="proj-body">
+                                <h3>Project Placeholder</h3>
+                                <p>Space reserved for a future project. Replace this placeholder with project details, images, and links when ready.</p>
+                                <div class="proj-tech"><span>—</span></div>
+                            </div>
+                            <a href="#" class="proj-link" aria-label="View project"><i class="bi bi-arrow-up-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
 <!-- ══ CONTACT ══ -->
 <section id="contact" class="contact">
-    <!-- <div class="kanji-bg" style="font-size:230px;bottom:-30px;right:-10px;">連</div> -->
+    <div class="kanji-bg" style="font-size:230px;bottom:-30px;right:-10px;"></div>
     <div class="section-inner contact-inner">
         <div class="contact-left reveal">
             <p class="section-tag">Contact</p>
-            <h2 class="section-title">Get in<br><span>Touch</span></h2>
-            <p class="contact-sub">Have questions about our products or need assistance? We're here to help.</p>
+            <h2 class="section-title">Let's Work<br><span>Together</span></h2>
+            <p class="contact-sub">Have a project or want to collaborate? I'd love to hear from you.</p>
             <div class="contact-links">
-                <a href="mailto:support@portzakura.com" class="c-link"><i class="bi bi-envelope"></i>support@portzakura.com</a>
-                <a href="tel:+1234567890" class="c-link"><i class="bi bi-phone"></i>+1 (234) 567-8900</a>
-                <div class="c-link"><i class="bi bi-geo-alt"></i>123 Commerce Street, Business District</div>
-                <div class="c-link"><i class="bi bi-clock"></i>Mon - Fri: 9AM - 6PM</div>
+                <a href="mailto:seyhazadow@gmail.com" class="c-link"><i class="bi bi-envelope"></i>seyhazadow@gmail.com</a>
+                <a href="tel:+85588110427" class="c-link"><i class="bi bi-phone"></i>+855 88 110 427</a>
+                <div class="c-link"><i class="bi bi-geo-alt"></i>Phnom Penh, Cambodia</div>
             </div>
         </div>
         <div class="contact-right reveal" style="--d:.1s">
@@ -452,53 +873,13 @@
 
 <!-- ══ FOOTER ══ -->
 <footer>
-    <div class="footer-content">
-        <div class="footer-section">
-            <a href="#home" class="footer-logo"><span>P</span>ortzAkura</a>
-            <p>Your trusted destination for premium products with exceptional quality and service.</p>
-            <div class="footer-socials">
-                <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
-                <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            </div>
-        </div>
-        <div class="footer-section">
-            <h4>Quick Links</h4>
-            <ul class="footer-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="Category.html">Categories</a></li>
-                <li><a href="About.html">About Us</a></li>
-                <li><a href="Contact.html">Contact</a></li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <h4>Customer Service</h4>
-            <ul class="footer-links">
-                <li><a href="#">Help Center</a></li>
-                <li><a href="#">Shipping Info</a></li>
-                <li><a href="#">Returns</a></li>
-                <li><a href="#">Track Order</a></li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <h4>Legal</h4>
-            <ul class="footer-links">
-                <li><a href="#">Privacy Policy</a></li>
-                <li><a href="#">Terms of Service</a></li>
-                <li><a href="#">Cookie Policy</a></li>
-                <li><a href="#">Refund Policy</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <div class="footer-inner">
-            <p>&copy; 2026 PortzAkura. All Rights Reserved.</p>
-            <div class="payment-methods">
-                <i class="bi bi-credit-card"></i>
-                <i class="bi bi-paypal"></i>
-                <span>Secure Payment</span>
-            </div>
+    <div class="footer-inner">
+        <a href="#home" class="footer-logo"><span>ヴ</span>Z1ha</a>
+        <p>&copy; 2026 Seyha. All Rights Reserved.</p>
+        <div class="footer-socials">
+            <a href="https://github.com/nouchseyha" title="GitHub"><i class="bi bi-github"></i></a>
+            <a href="https://www.linkedin.com/in/seyha-nouch-437608418/" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://t.me/the_seyha" title="Telegram"><i class="bi bi-telegram"></i></a>
         </div>
     </div>
 </footer>

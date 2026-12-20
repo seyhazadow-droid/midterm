@@ -1,7 +1,11 @@
 /* ══ SAKURA PARTICLES ══ */
 (function(){
     const canvas = document.getElementById('sakura-canvas');
+    if(!canvas) return;
+
     const ctx = canvas.getContext('2d');
+    if(!ctx) return;
+
     let W, H, petals = [];
 
     function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
@@ -63,6 +67,7 @@
     const c = document.getElementById('ringCanvas');
     if(!c) return;
     const ctx = c.getContext('2d');
+    if(!ctx) return;
     const N=8, R=178;
     let t=0;
     function draw(){
@@ -88,12 +93,16 @@
 const dot=document.querySelector('.cursor-dot');
 const ring=document.querySelector('.cursor-ring');
 let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx-3}px,${my-3}px)`;});
-(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;requestAnimationFrame(animRing);})();
-document.querySelectorAll('a,button,.svc-card,.skill-card,.proj-card').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{ring.classList.add('h');dot.classList.add('h');});
-    el.addEventListener('mouseleave',()=>{ring.classList.remove('h');dot.classList.remove('h');});
-});
+if(dot){
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx-3}px,${my-3}px)`;});
+}
+if(ring){
+    (function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;requestAnimationFrame(animRing);})();
+    document.querySelectorAll('a,button,.svc-card,.skill-card,.proj-card').forEach(el=>{
+        el.addEventListener('mouseenter',()=>{ring.classList.add('h');if(dot) dot.classList.add('h');});
+        el.addEventListener('mouseleave',()=>{ring.classList.remove('h');if(dot) dot.classList.remove('h');});
+    });
+}
 
 /* ══ SCROLL REVEAL ══ */
 const revObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
@@ -101,31 +110,38 @@ document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 
 /* ══ NAVBAR ══ */
 const nb=document.getElementById('navbar');
-window.addEventListener('scroll',()=>{
-    nb.classList.toggle('scrolled',window.scrollY>60);
-    let cur='';
-    document.querySelectorAll('section[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.getAttribute('id');});
-    document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
-});
+if(nb){
+    window.addEventListener('scroll',()=>{
+        nb.classList.toggle('scrolled',window.scrollY>60);
+        let cur='';
+        document.querySelectorAll('section[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.getAttribute('id');});
+        document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+    });
+}
 
 /* ══ MOBILE MENU ══ */
 const menuBtn=document.getElementById('menuBtn');
 const closeBtn=document.getElementById('closeBtn');
 const mm=document.getElementById('mobileMenu');
-menuBtn.addEventListener('click',()=>{mm.classList.add('open');document.body.style.overflow='hidden';menuBtn.classList.add('open');});
-closeBtn.addEventListener('click',()=>{mm.classList.remove('open');document.body.style.overflow='';menuBtn.classList.remove('open');});
-document.querySelectorAll('.mobile-link').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');document.body.style.overflow='';menuBtn.classList.remove('open');}));
+if(menuBtn && closeBtn && mm){
+    menuBtn.addEventListener('click',()=>{mm.classList.add('open');document.body.style.overflow='hidden';menuBtn.classList.add('open');});
+    closeBtn.addEventListener('click',()=>{mm.classList.remove('open');document.body.style.overflow='';menuBtn.classList.remove('open');});
+    document.querySelectorAll('.mobile-link').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');document.body.style.overflow='';menuBtn.classList.remove('open');}));
+}
 
 /* ══ TYPEWRITER ══ */
-const phrases=['Electronics & Gadgets','Fashion & Apparel','Home & Living','Sports & Fitness'];
+const phrases=['Front end developer.','Backend developer.','Full stack developer.','Student.'];
 let pi=0,ci=0,del=false;
 const tw=document.getElementById('typewriter');
-function type(){
-    const ph=phrases[pi];
-    if(!del){tw.textContent=ph.slice(0,++ci);if(ci===ph.length){del=true;setTimeout(type,1800);return;}}
-    else{tw.textContent=ph.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
-    setTimeout(type,del?40:80);
-}type();
+if(tw){
+    function type(){
+        const ph=phrases[pi];
+        if(!del){tw.textContent=ph.slice(0,++ci);if(ci===ph.length){del=true;setTimeout(type,1800);return;}}
+        else{tw.textContent=ph.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
+        setTimeout(type,del?40:80);
+    }
+    type();
+}
 
 /* ══ SKILL BARS ══ */
 const skObs=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -134,176 +150,48 @@ const skObs=new IntersectionObserver(entries=>entries.forEach(e=>{
 document.querySelectorAll('.skills-grid').forEach(g=>skObs.observe(g));
 
 /* ══ CONTACT FORM ══ */
-document.getElementById('contactForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    const btn=this.querySelector('button[type="submit"]');
-    const orig=btn.innerHTML;
-    btn.innerHTML='✓ Message Sent!';
-    btn.style.background='#2dd4bf';
-    btn.style.color='#07070d';
-    setTimeout(()=>{btn.innerHTML=orig;btn.style.background='';btn.style.color='';},3000);
-});
-
-/* ══ SHOPPING CART FUNCTIONALITY ══ */
-let cart = JSON.parse(localStorage.getItem('cart')) || [];
-const cartBtn = document.getElementById('cartBtn');
-const cartSidebar = document.getElementById('cartSidebar');
-const closeCart = document.getElementById('closeCart');
-const cartItems = document.getElementById('cartItems');
-const cartCount = document.getElementById('cartCount');
-const cartTotal = document.getElementById('cartTotal');
-
-// Update cart UI
-function updateCartUI() {
-    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    
-    cartCount.textContent = count;
-    cartCount.classList.toggle('show', count > 0);
-    cartTotal.textContent = total.toFixed(2);
-    
-    if (cart.length === 0) {
-        cartItems.innerHTML = '<div class="empty-cart"><i class="bi bi-bag"></i><p>Your cart is empty</p></div>';
-    } else {
-        cartItems.innerHTML = cart.map(item => `
-            <div class="cart-item" data-id="${item.id}">
-                <img src="${item.image}" alt="${item.name}" class="cart-item-img">
-                <div class="cart-item-info">
-                    <div class="cart-item-name">${item.name}</div>
-                    <div class="cart-item-price">$${item.price}</div>
-                    <div class="cart-item-quantity">
-                        <button class="quantity-btn decrease" data-id="${item.id}">-</button>
-                        <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.id}">
-                        <button class="quantity-btn increase" data-id="${item.id}">+</button>
-                        <button class="remove-item" data-id="${item.id}"><i class="bi bi-trash"></i></button>
-                    </div>
-                </div>
-            </div>
-        `).join('');
-    }
-    
-    localStorage.setItem('cart', JSON.stringify(cart));
+const contactForm=document.getElementById('contactForm');
+if(contactForm){
+    contactForm.addEventListener('submit',function(e){
+        e.preventDefault();
+        const btn=this.querySelector('button[type="submit"]');
+        if(!btn) return;
+        const orig=btn.innerHTML;
+        btn.innerHTML='✓ Message Sent!';
+        btn.style.background='#2dd4bf';
+        btn.style.color='#07070d';
+        setTimeout(()=>{btn.innerHTML=orig;btn.style.background='';btn.style.color='';},3000);
+    });
 }
 
-// Add to cart
-function addToCart(id, name, price, image) {
-    const existingItem = cart.find(item => item.id === id);
-    if (existingItem) {
-        existingItem.quantity++;
-    } else {
-        cart.push({ id, name, price: parseFloat(price), image, quantity: 1 });
-    }
-    updateCartUI();
-    showNotification(`${name} added to cart!`);
-}
+/* ══ CV DOWNLOAD / PRINT ══ */
+function triggerCvExport(){
+    console.log('CV export button clicked');
 
-// Remove from cart
-function removeFromCart(id) {
-    cart = cart.filter(item => item.id !== id);
-    updateCartUI();
-}
-
-// Update quantity
-function updateQuantity(id, quantity) {
-    const item = cart.find(item => item.id === id);
-    if (item) {
-        item.quantity = Math.max(1, parseInt(quantity));
-        updateCartUI();
-    }
-}
-
-// Show notification
-function showNotification(message) {
-    const notification = document.createElement('div');
-    notification.className = 'notification';
-    notification.textContent = message;
-    notification.style.cssText = `
-        position: fixed; top: 100px; right: 20px; z-index: 9999;
-        background: var(--sakura); color: #07070d; padding: 12px 20px;
-        border-radius: 6px; font-weight: 600; transform: translateX(100%);
-        transition: transform .3s ease;
-    `;
-    document.body.appendChild(notification);
-    
-    setTimeout(() => notification.style.transform = 'translateX(0)', 100);
-    setTimeout(() => {
-        notification.style.transform = 'translateX(100%)';
-        setTimeout(() => document.body.removeChild(notification), 300);
-    }, 3000);
-}
-
-// Event listeners
-cartBtn.addEventListener('click', () => cartSidebar.classList.add('open'));
-closeCart.addEventListener('click', () => cartSidebar.classList.remove('open'));
-
-// Add to cart buttons
-document.addEventListener('click', (e) => {
-    if (e.target.closest('.add-to-cart')) {
-        const btn = e.target.closest('.add-to-cart');
-        const id = btn.dataset.productId;
-        const name = btn.dataset.name;
-        const price = btn.dataset.price;
-        const image = btn.dataset.image;
-        addToCart(id, name, price, image);
-    }
-    
-    if (e.target.closest('.quantity-btn.increase')) {
-        const id = e.target.closest('.quantity-btn').dataset.id;
-        const item = cart.find(item => item.id === id);
-        if (item) updateQuantity(id, item.quantity + 1);
-    }
-    
-    if (e.target.closest('.quantity-btn.decrease')) {
-        const id = e.target.closest('.quantity-btn').dataset.id;
-        const item = cart.find(item => item.id === id);
-        if (item && item.quantity > 1) updateQuantity(id, item.quantity - 1);
-    }
-    
-    if (e.target.closest('.remove-item')) {
-        const id = e.target.closest('.remove-item').dataset.id;
-        removeFromCart(id);
-    }
-});
-
-// Quantity input change
-document.addEventListener('change', (e) => {
-    if (e.target.classList.contains('quantity-input')) {
-        const id = e.target.dataset.id;
-        const quantity = e.target.value;
-        updateQuantity(id, quantity);
-    }
-});
-
-// Checkout
-document.getElementById('checkoutBtn').addEventListener('click', () => {
-    if (cart.length === 0) {
-        showNotification('Your cart is empty!');
+    const cv = document.getElementById('cvSection') || document.querySelector('.cv-shell');
+    if(!cv){
+        alert('CV content not found on this page.');
         return;
     }
-    showNotification('Redirecting to checkout...');
-    // Here you would typically redirect to a checkout page
-    setTimeout(() => {
-        cart = [];
-        updateCartUI();
-        cartSidebar.classList.remove('open');
-        showNotification('Order placed successfully!');
-    }, 2000);
+
+    try {
+        window.print();
+    } catch (error) {
+        console.error('CV export failed:', error);
+        alert('The browser could not open the print dialog.');
+    }
+}
+
+function printCvSection(){
+    triggerCvExport();
+}
+
+const downloadCvBtn = document.getElementById('downloadCvBtn');
+if(downloadCvBtn) downloadCvBtn.addEventListener('click', function(){
+    alert('Your browser will open the print dialog. Choose “Save as PDF” to download the CV.');
+    triggerCvExport();
 });
 
-// Newsletter form
-document.getElementById('newsletterForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const email = this.querySelector('input[type="email"]').value;
-    showNotification('Thank you for subscribing!');
-    this.reset();
-});
+const printCvBtn = document.getElementById('printCvBtn');
+if(printCvBtn) printCvBtn.addEventListener('click', printCvSection);
 
-// Initialize cart
-updateCartUI();
-
-/* ══ CATEGORY CARDS CLICK ══ */
-document.querySelectorAll('.category-card').forEach(card => {
-    card.addEventListener('click', () => {
-        window.location.href = 'Category.html';
-    });
-});
